@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>csallinone | Computer Science all-in-one</title>
+<meta name="description" content="csallinone: Computer Science all-in-one. Keep it simple and straight. Computer hardware, software, programming, and Natural Intelligence (NI) compared with Artificially Developed Intelligence (AI).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Crect x='8' y='16' width='20' height='32' fill='%2314181c'/%3E%3Crect x='36' y='16' width='20' height='32' fill='none' stroke='%2314181c' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   csallinone theme v1
+   Light, quiet, readable. White paper, near-black ink, one highlighter yellow.
+   The 1 and 0 squares are the brand mark. Keep it simple and straight.
+   Reuse everything above the "page parts" line on your other pages.
+   ========================================================================== */
+:root{
+  --paper:#ffffff;      /* page */
+  --soft:#f5f6f7;       /* table heads, code */
+  --line:#e2e5e8;       /* hairlines */
+  --ink:#14181c;        /* text and the "1" */
+  --muted:#58626c;      /* secondary text */
+  --mark:#ffe066;       /* highlighter: the only accent */
+  --mark-soft:#fff6c9;
+  --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --sans:"Atkinson Hyperlegible","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 var(--sans)}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.22em;text-underline-offset:.12em}
+a:hover{background:var(--mark-soft)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+strong,b{font-weight:700}
+em,i{font-style:italic}
+.mk{background:linear-gradient(transparent 58%,var(--mark) 58%)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:60}
+.skip:focus{left:8px}
+h1,h2{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;line-height:1.15;margin:0}
+h2{font-size:clamp(1.55rem,3.2vw,1.95rem);margin:0 0 .5em}
+h3{font:700 1.15rem/1.35 var(--sans);margin:1.7em 0 .5em}
+p{margin:0 0 1em;max-width:70ch}
+ul{margin:0 0 1em;padding-left:1.25em}
+li{margin:.25em 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+/* ---------- page parts ---------- */
+/* header */
+.top{padding:18px 0 6px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;background:none}
+.brand:hover{background:none}
+.bits{display:inline-flex;gap:5px}
+.bits i{display:block;width:13px;height:24px;border:2.5px solid var(--ink)}
+.bits i:first-child{background:var(--ink)}
+.name{font:700 1.5rem/1 var(--serif);letter-spacing:-.02em}
+.kiss{margin:0;color:var(--muted);font-size:1rem}
+.kiss b{color:var(--ink);background:linear-gradient(transparent 52%,var(--mark) 52%);padding:0 .08em}
+
+/* hero with the live byte */
+.hero{padding-top:34px;padding-bottom:26px}
+.hero h1{font-size:clamp(2.1rem,6vw,3.5rem);max-width:15em}
+.hero .lede{font:italic 400 clamp(1.1rem,2.4vw,1.35rem)/1.5 var(--serif);color:var(--muted);margin:14px 0 26px;max-width:36em}
+.byte .ask{max-width:34em;margin:0 0 16px;color:var(--muted);font-size:1rem}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:0 0 18px}
+.bitrow{display:flex;gap:8px}
+.bit{width:46px;height:58px;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);font:700 1.3rem/1 var(--sans);cursor:pointer;display:grid;place-items:center;padding:0;border-radius:0;transition:background-color .15s,color .15s}
+.bit[aria-pressed="true"]{background:var(--ink);color:#fff}
+.bit:hover{background:var(--mark-soft)}
+.bit[aria-pressed="true"]:hover{background:#2a3138}
+.readout{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:baseline}
+.readout div{min-width:5.5em}
+.readout .v{font:650 1.9rem/1.1 var(--serif);display:block;font-variant-numeric:tabular-nums}
+.readout .l{font-size:.9rem;color:var(--muted)}
+.typein{display:flex;align-items:center;gap:10px}
+.typein label{font-size:.95rem;color:var(--muted)}
+.typein input{width:3.2em;height:46px;text-align:center;font:650 1.5rem/1 var(--serif);border:2.5px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink)}
+
+/* main tabs: sticky */
+.tabset{position:relative}
+.tabbar{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar button{flex:none;font:600 1rem/1.2 var(--sans);color:var(--muted);background:none;border:0;padding:13px 16px 11px;cursor:pointer;white-space:nowrap;border-radius:0;box-shadow:inset 0 -3px 0 transparent}
+.tabbar button:hover{color:var(--ink);background:var(--mark-soft)}
+.tabbar button[aria-selected="true"]{color:var(--ink);font-weight:700;box-shadow:inset 0 -4px 0 var(--mark)}
+.tabset[data-main]>.tabbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:0 max(22px,calc((100% - 936px)/2))}
+.pane[hidden]{display:none}
+.pane{padding-top:30px}
+.tabset .tabset .tabbar{border-bottom:1px solid var(--line);margin:0 0 22px}
+.tabset .tabset .tabbar button{font-size:.97rem;padding:10px 14px 9px}
+.tabset .tabset .pane{padding-top:0}
+
+/* reading blocks */
+.def{border-left:5px solid var(--mark);padding:2px 0 2px 18px;margin:0 0 1.2em;font-size:1.1rem;max-width:68ch}
+.def p{margin:0 0 .6em}
+.note{color:var(--muted);font-size:.95rem}
+.draft{display:inline-block;font-size:.9rem;font-weight:700;background:var(--mark);padding:1px 9px;margin-left:8px;vertical-align:.15em}
+
+/* sequences: only used where the content really is a sequence */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px;margin:14px 0 26px;padding:0;list-style:none}
+.timeline li{margin:0;border-top:3px solid var(--ink);padding:12px 0 0}
+.timeline .yr{font:650 2.1rem/1 var(--serif);display:block;font-variant-numeric:tabular-nums}
+.timeline b{display:block;margin-top:6px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0 14px;align-items:stretch;margin:14px 0 26px}
+.flow .step{border:2px solid var(--ink);padding:14px 16px}
+.flow .step b{display:block;font:650 1.15rem/1.2 var(--serif);margin-bottom:4px}
+.flow .step span{font-size:.96rem;color:var(--muted)}
+.flow .gap{align-self:center;width:14px;height:14px;border-top:3px solid var(--ink);border-right:3px solid var(--ink);transform:rotate(45deg);margin-left:-4px}
+
+/* tables */
+.tw{overflow-x:auto;margin:6px 0 26px}
+table.tbl{width:100%;border-collapse:collapse;font-size:.98rem;line-height:1.5}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+.tbl thead th{font-weight:700;border-bottom:2px solid var(--ink);background:none;padding-bottom:8px}
+.tbl tbody th,.tbl td:first-child{font-weight:700}
+.tbl caption{text-align:left;font:650 1.1rem/1.3 var(--serif);padding:0 0 8px}
+.tbl .grp td{background:var(--soft);font-weight:700}
+.tbl.wide{font-size:.9rem;min-width:900px}
+
+/* chips and paradigm viewer */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.chips button{font:600 .95rem/1 var(--sans);padding:9px 14px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;cursor:pointer}
+.chips button:hover{background:var(--mark-soft)}
+.chips button[aria-pressed="true"]{background:var(--mark);font-weight:700}
+.pd{border-left:5px solid var(--mark);padding:2px 0 2px 18px;max-width:70ch}
+.pd h3{margin:0 0 .3em;font:650 1.4rem/1.25 var(--serif)}
+.pd .langs{color:var(--muted);margin:0 0 .8em}
+
+/* code */
+.code{position:relative;background:var(--soft);border-left:4px solid var(--mark);margin:12px 0 22px;padding:14px 16px;overflow-x:auto}
+.code pre{margin:0;font:400 .92rem/1.6 var(--mono);white-space:pre}
+.code .copy{position:absolute;top:8px;right:8px;font:600 .85rem/1 var(--sans);background:var(--paper);border:1.5px solid var(--ink);padding:6px 10px;cursor:pointer}
+.code .copy:hover{background:var(--mark-soft)}
+.code.has-copy pre{padding-right:5.5em}
+
+/* site tree */
+.tree,.tree ul{list-style:none;margin:0;padding-left:0}
+.tree ul{padding-left:1.4em;margin:.2em 0 .2em .45em;border-left:2px solid var(--line)}
+.tree li{margin:.3em 0}
+
+/* footer */
+.foot{margin:60px 0 0;padding:20px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* phones */
+@media (max-width:720px){
+  body{font-size:1.02rem}
+  .bit{width:36px;height:50px}
+  .bitrow{gap:6px}
+  .timeline{grid-template-columns:1fr;gap:16px}
+  .flow{grid-template-columns:1fr;gap:0}
+  .flow .gap{justify-self:center;margin:8px 0;transform:rotate(135deg)}
+  .tbl.stack,.tbl.stack tbody,.tbl.stack tr,.tbl.stack th,.tbl.stack td{display:block;width:auto}
+  .tbl.stack thead{position:absolute;left:-9999px}
+  .tbl.stack tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .tbl.stack th,.tbl.stack td{border:0;padding:2px 0}
+  .tbl.stack td[data-l]::before{content:attr(data-l);display:block;font-size:.82rem;font-weight:700;color:var(--muted)}
+  .tbl.stack td:first-child{font-size:1.05rem;padding-bottom:4px}
+  .tbl.stack td:first-child[data-l]::before{display:none}
+  .tbl.stack .grp{padding:8px 10px;background:var(--soft)}
+  .tbl.wide{min-width:0}
+  .tw{overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bit{transition:none}}
+@media print{.tabset[data-main]>.tabbar,.tabbar{display:none}.pane[hidden]{display:block}.code .copy{display:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="csallinone, back to top"><span class="bits" aria-hidden="true"><i></i><i></i></span><span class="name">csallinone</span></a>
+    <p class="kiss"><b>K</b>eep <b>I</b>t <b>S</b>imple and <b>S</b>traight</p>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero wrap">
+    <h1>Computer Science, all in one.</h1>
+    <p class="lede">Understanding Natural Intelligence (NI) and Artificially Developed Intelligence (AI).</p>
+    <div class="byte" id="byte">
+      <p class="ask">Everything a computer does comes down to 1s and 0s. Type a character, or switch the bits yourself.</p>
+      <div class="controls">
+        <div class="typein"><label for="typed">Type</label><input id="typed" type="text" maxlength="1" value="A" autocomplete="off" spellcheck="false" aria-label="Type one character"></div>
+        <div class="bitrow" id="bitrow" role="group" aria-label="One byte: eight bits"></div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div><span class="v" id="rBin">01000001</span><span class="l">binary</span></div>
+        <div><span class="v" id="rDec">65</span><span class="l">decimal</span></div>
+        <div><span class="v" id="rChr">A</span><span class="l">ASCII character</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabset" data-main>
+    <div class="tabbar" role="tablist" aria-label="Sections">
+      <button data-tab="overview">Overview</button>
+      <button data-tab="hardware">Hardware</button>
+      <button data-tab="software">Software</button>
+      <button data-tab="programming">Programming</button>
+      <button data-tab="ni-vs-ai">NI vs AI</button>
+      <button data-tab="explore">Explore</button>
+    </div>
+
+    <!-- ================= OVERVIEW ================= -->
+    <section class="pane" id="overview"><div class="wrap">
+      <h2>Overview</h2>
+      <p>Humans have always worked on <strong>solving tasks</strong>: first <em>manually</em>, later <em>mechanically</em>, and now <em>electronically</em>.</p>
+
+      <h3>What is a computer?</h3>
+      <div class="def">
+        <p>By definition, <strong>any natural creation or artificial development</strong> that can <em>compute</em> any possible <em>computational task</em>, as far as its <em>frequency</em> (processing speed) and its <em>memory</em> (storage) allow.</p>
+        <p>The tasks can be simple, such as a basic calculator, or extremely complicated, needing the latest AI methods.</p>
+      </div>
+      <p>As an electronic device, a computer is a combination of <strong>hardware</strong> and <strong>software</strong> that computes the instructions it is given. Electronic computers are fast, accurate and consistent. Every Computer Science term ultimately relates to the computer, which runs on electricity.</p>
+
+      <h3>How a computer works</h3>
+      <div class="flow">
+        <div class="step"><b>Input</b><span>Receives data through input devices: microphone, touchscreen, mouse, keyboard, sensors.</span></div>
+        <span class="gap" aria-hidden="true"></span>
+        <div class="step"><b>Process</b><span>Processes data with processing devices: CPU and GPU.</span></div>
+        <span class="gap" aria-hidden="true"></span>
+        <div class="step"><b>Output</b><span>Returns data through output devices: sound, display and more.</span></div>
+      </div>
+
+      <h3>Where it started</h3>
+      <p>Modern general-purpose computers began to be built in the <strong>1940s</strong>. The earliest include:</p>
+      <ol class="timeline">
+        <li><span class="yr">1941</span><b>Germany: Zuse Z3</b>An electromechanical computer.</li>
+        <li><span class="yr">1943</span><b>UK: Colossus</b>Built to help break German codes in WWII.</li>
+        <li><span class="yr">1945</span><b>US: ENIAC</b>Electronic Numerical Integrator and Computer.</li>
+      </ol>
+
+      <h3>What computer professionals must know</h3>
+      <ul>
+        <li><strong>Hardware</strong></li>
+        <li><strong>Software</strong></li>
+        <li><strong>Computer (software) programming</strong></li>
+      </ul>
+      <p>In addition, <strong>computer network infrastructure and security</strong>, for example:</p>
+      <ul>
+        <li>distributed network environments</li>
+        <li>virtualization</li>
+        <li>cloud computing</li>
+        <li>data science</li>
+      </ul>
+      <p><strong>AI</strong> and <strong>robotics</strong> are advancements of computer programming methodologies.</p>
+    </div></section>
+
+    <!-- ================= HARDWARE ================= -->
+    <section class="pane" id="hardware" hidden><div class="wrap">
+      <h2>Hardware</h2>
+      <div class="def"><p><strong>Hardware</strong> is the computer's physical body. Mainly: a <em>processing unit</em>, <em>temporary or permanent storage</em>, and any <em>peripheral devices</em>, such as a display, sound, sensors and connection devices.</p></div>
+
+      <div class="tabset">
+        <div class="tabbar" role="tablist" aria-label="Hardware parts">
+          <button data-tab="hw-board">Main board</button>
+          <button data-tab="hw-process">Processing</button>
+          <button data-tab="hw-io">Input and output</button>
+          <button data-tab="hw-storage">Storage</button>
+          <button data-tab="hw-power">Power</button>
+        </div>
+
+        <section class="pane" id="hw-board">
+          <p>The <strong>main circuit board</strong> (motherboard) connects all the hardware components and lets them communicate and work together. It provides data, power and signal pathways that coordinate the system's operation. Some components embedded on the board:</p>
+          <div class="tw"><table class="tbl stack">
+            <thead><tr><th>Component</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Component">Integrated Circuit (IC)</td><td data-l="What it does">A semiconductor chip that contains interconnected transistors and circuits for processing data.</td></tr>
+              <tr><td data-l="Component">Registers</td><td data-l="What it does">Small, fast storage locations within the CPU that hold data and instructions temporarily.</td></tr>
+              <tr><td data-l="Component">Cache</td><td data-l="What it does">High-speed memory that stores frequently accessed data and instructions for faster processing.</td></tr>
+              <tr><td data-l="Component">Firmware</td><td data-l="What it does">Low-level software stored in ROM that controls hardware functions and provides basic instructions.</td></tr>
+              <tr><td data-l="Component">Clock generator</td><td data-l="What it does">Generates the clock signals that synchronise the operations of the computer's components.</td></tr>
+              <tr><td data-l="Component">Bus</td><td data-l="What it does">Electrical pathways that transfer data between the CPU, memory and other components.</td></tr>
+              <tr><td data-l="Component">BIOS/UEFI</td><td data-l="What it does">Firmware interface that initialises hardware at startup and manages data flow between the OS and the hardware.</td></tr>
+              <tr><td data-l="Component">Chipset</td><td data-l="What it does">A collection of integrated circuits that manage data flow between the CPU, memory and peripherals.</td></tr>
+              <tr><td data-l="Component">Power Supply Unit (PSU)</td><td data-l="What it does">Converts electrical power from an outlet into usable power for the computer's internal components.</td></tr>
+              <tr><td data-l="Component">Heat sink and fan</td><td data-l="What it does">Cool down components, especially the CPU and GPU, to prevent overheating.</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="pane" id="hw-process" hidden>
+          <p>Data processing units plug in to the main circuit board.</p>
+          <div class="tw"><table class="tbl stack">
+            <thead><tr><th>Unit</th><th>Job</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Unit">CPU</td><td data-l="Job">Central processing: the general-purpose brain of the computer.</td></tr>
+              <tr><td data-l="Unit">GPU</td><td data-l="Job">Specific to graphics processing: a specialised processor built to render graphics and visual data for display.</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="pane" id="hw-io" hidden>
+          <p>Data input and output devices plug in to the main circuit board.</p>
+          <div class="tw"><table class="tbl stack">
+            <thead><tr><th>Device</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Device">Keyboard</td><td data-l="Description">An input device used for typing text and commands.</td></tr>
+              <tr><td data-l="Device">Mouse</td><td data-l="Description">A pointing device that detects two-dimensional motion relative to a surface.</td></tr>
+              <tr><td data-l="Device">Monitor / display</td><td data-l="Description">An output device that displays visual information from the computer.</td></tr>
+              <tr><td data-l="Device">Printer</td><td data-l="Description">Outputs text and images from the computer onto paper.</td></tr>
+              <tr><td data-l="Device">Scanner</td><td data-l="Description">Converts physical documents into digital data.</td></tr>
+              <tr><td data-l="Device">Speakers</td><td data-l="Description">Output devices that produce audio signals.</td></tr>
+              <tr><td data-l="Device">Microphone</td><td data-l="Description">Captures sound and converts it into digital data for the computer.</td></tr>
+              <tr><td data-l="Device">External storage (USB)</td><td data-l="Description">Removable storage devices that connect to the computer for additional storage capacity.</td></tr>
+              <tr><td data-l="Device">Graphics card (GPU)</td><td data-l="Description">A specialised processor designed to render graphics and visual data for display.</td></tr>
+              <tr><td data-l="Device">Webcam</td><td data-l="Description">Captures video and images, typically used for video calls.</td></tr>
+              <tr><td data-l="Device">Network interface card (NIC)</td><td data-l="Description">Lets the computer connect to a network (wired or wireless) for communication.</td></tr>
+              <tr><td data-l="Device">Joystick / game controller</td><td data-l="Description">Input devices used for gaming and other interactive applications.</td></tr>
+              <tr><td data-l="Device">Touchpad</td><td data-l="Description">A touch-sensitive interface for controlling the cursor, commonly found on laptops.</td></tr>
+              <tr><td data-l="Device">Docking station</td><td data-l="Description">Lets a laptop connect easily to multiple peripherals and power sources.</td></tr>
+              <tr><td data-l="Device">Projector</td><td data-l="Description">Projects visual content from a computer onto a larger screen.</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="pane" id="hw-storage" hidden>
+          <p>Data storage, temporary or permanent, plugs in to the main circuit board.</p>
+          <div class="tw"><table class="tbl stack">
+            <thead><tr><th>Storage</th><th>Measured in</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr class="grp"><td colspan="3">Temporary</td></tr>
+              <tr><td data-l="Storage">RAM (Random Access Memory)</td><td data-l="Measured in">GB (gigabytes)</td><td data-l="Purpose">Temporarily holds data and instructions for active processes.</td></tr>
+              <tr><td data-l="Storage">Cache memory</td><td data-l="Measured in">KB (kilobytes), MB (megabytes)</td><td data-l="Purpose">Stores frequently accessed data for faster CPU access.</td></tr>
+              <tr><td data-l="Storage">Registers</td><td data-l="Measured in">Bits</td><td data-l="Purpose">Small, fast storage within the CPU for immediate data use.</td></tr>
+              <tr><td data-l="Storage">Virtual memory</td><td data-l="Measured in">GB (gigabytes)</td><td data-l="Purpose">Extends RAM using hard drive space to handle larger workloads.</td></tr>
+              <tr class="grp"><td colspan="3">Permanent</td></tr>
+              <tr><td data-l="Storage">Hard disk drive (HDD)</td><td data-l="Measured in">GB, TB (terabytes)</td><td data-l="Purpose">Stores large amounts of data permanently.</td></tr>
+              <tr><td data-l="Storage">Solid state drive (SSD)</td><td data-l="Measured in">GB, TB</td><td data-l="Purpose">Faster data storage and retrieval than an HDD.</td></tr>
+              <tr><td data-l="Storage">Optical disc (CD/DVD)</td><td data-l="Measured in">MB, GB</td><td data-l="Purpose">Stores data on optical discs for long-term use.</td></tr>
+              <tr><td data-l="Storage">Flash drive</td><td data-l="Measured in">GB</td><td data-l="Purpose">Portable storage for transferring data between devices.</td></tr>
+              <tr><td data-l="Storage">EEPROM / ROM</td><td data-l="Measured in">KB, MB</td><td data-l="Purpose">Stores firmware and boot processes.</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="pane" id="hw-power" hidden>
+          <div class="def"><p>Electric power is supplied through a plug-in on the main circuit board, which in turn provides power to all the other components.</p></div>
+          <p class="note">The power supply unit (PSU) that does this is listed under Main board.</p>
+        </section>
+      </div>
+    </div></section>
+
+    <!-- ================= SOFTWARE ================= -->
+    <section class="pane" id="software" hidden><div class="wrap">
+      <h2>Software</h2>
+      <div class="def">
+        <p><strong>Software</strong> is the non-physical part of a computer. It guides electronic signals to control the hardware.</p>
+        <p>Hardware only understands data as electric signals, also called machine-readable language.</p>
+      </div>
+
+      <div class="tabset">
+        <div class="tabbar" role="tablist" aria-label="Software topics">
+          <button data-tab="sw-bits">Bits and bytes</button>
+          <button data-tab="sw-kinds">Kinds of software</button>
+          <button data-tab="sw-companies">Companies</button>
+          <button data-tab="sw-ai">Software and AI</button>
+        </div>
+
+        <section class="pane" id="sw-bits">
+          <p>Software controls the electric signals as <strong>b</strong>inary dig<strong>its</strong>, written as <strong>1s and 0s</strong>.</p>
+          <ul>
+            <li>A <strong>bit</strong> is the foundation of digital communication.</li>
+            <li><strong>1</strong> is an <strong>ON</strong> state: a high voltage, or the presence of an electrical signal.</li>
+            <li><strong>0</strong> is an <strong>OFF</strong> state: a low voltage, or the absence of an electrical signal.</li>
+            <li>Bits guide the computer's operations, and let it process, store and manipulate digital signals.</li>
+            <li>Bits are mapped to human-readable formats such as <strong>ASCII</strong> and <strong>Unicode</strong>.</li>
+            <li>Software is sized in <strong>bytes</strong>: 8 bits, from 00000000 to 11111111.</li>
+          </ul>
+          <p class="note">Try it at the top of the page: switch the eight bits and watch the character change.</p>
+        </section>
+
+        <section class="pane" id="sw-kinds" hidden>
+          <p>Software can be grouped by what it does.</p>
+          <div class="tw"><table class="tbl stack">
+            <thead><tr><th>Kind</th><th>What it is</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Kind">System software</td><td data-l="What it is">The core operating systems.</td></tr>
+              <tr><td data-l="Kind">Application software</td><td data-l="What it is">Software whose functions relate to the computer's users.</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="pane" id="sw-companies" hidden>
+          <p>Some major computer companies, by what they are known for.</p>
+          <div class="tw"><table class="tbl stack">
+            <thead><tr><th>Area</th><th>Companies</th><th>Known for</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Area">Hardware</td><td data-l="Companies">Intel, AMD, NVIDIA, Dell, HP, Lenovo, ASUS</td><td data-l="Known for">Processors, graphics cards and PCs.</td></tr>
+              <tr><td data-l="Area">Software</td><td data-l="Companies">Microsoft, Adobe, Oracle, SAP, IBM</td><td data-l="Known for">Operating systems, productivity software and databases.</td></tr>
+              <tr><td data-l="Area">Mobile devices</td><td data-l="Companies">Apple, Samsung, Xiaomi, Huawei, OnePlus</td><td data-l="Known for">Smartphones, tablets and wearable tech.</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="pane" id="sw-ai" hidden>
+          <p>Every piece of software is built in a <strong>computer programming language</strong>. The language works like a translator between human-readable code and machine language.</p>
+          <p>The <strong>algorithms</strong> inside software range from simple arithmetic to complex, AI-based solutions.</p>
+          <div class="def">
+            <p><strong>AI</strong> is code that uses algorithms to mimic human-like cognitive functions, such as:</p>
+            <ul>
+              <li>learning</li>
+              <li>evaluating</li>
+              <li>applying knowledge to solve problems</li>
+              <li>saving outputs to improve future evaluations or adapt to new situations</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div></section>
+
+    <!-- ================= PROGRAMMING ================= -->
+    <section class="pane" id="programming" hidden><div class="wrap">
+      <h2>Programming</h2>
+      <div class="def"><p><strong>Computer programming</strong> is giving software-based instructions to computer hardware, in a language that both the programmer and the hardware can interpret. Then the computer can execute those instructions.</p></div>
+
+      <div class="tabset">
+        <div class="tabbar" role="tablist" aria-label="Programming topics">
+          <button data-tab="pg-lang">Language and translators</button>
+          <button data-tab="pg-human">Human vs computer</button>
+          <button data-tab="pg-tools">Tools and languages</button>
+          <button data-tab="pg-paradigms">Paradigms</button>
+          <button data-tab="pg-python">Try Python</button>
+        </div>
+
+        <section class="pane" id="pg-lang">
+          <ul>
+            <li>Every piece of software is programmed in some kind of programming language.</li>
+            <li>A programming language works as a <strong>translator</strong> between software and hardware.</li>
+            <li>The <strong>core language is bits</strong> (1s and 0s). It can be used to code, but it is complex for humans.</li>
+            <li>So <strong>human-readable languages</strong> like Assembly, C and C++ were developed to simplify programming. Interpreters and compilers use keywords and programs to translate them.</li>
+            <li>A <strong>language is packaged software</strong>: it includes a translator, standard libraries, supporting tools and an IDE.</li>
+            <li><strong>Pioneers</strong> like Bell Labs in the 1970s contributed key developments such as the UNIX operating system and the C language, which shaped modern programming.</li>
+          </ul>
+          <h3>Ways to translate human-readable code</h3>
+          <div class="tw"><table class="tbl stack">
+            <thead><tr><th>Translator</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Translator">Interpreter</td><td data-l="What it does">Executes code line by line, translating at runtime.</td></tr>
+              <tr><td data-l="Translator">Compiler</td><td data-l="What it does">Translates code into machine language in a single pass before execution.</td></tr>
+              <tr><td data-l="Translator">JIT compiler</td><td data-l="What it does">Combines compilation and interpretation, compiling just before execution.</td></tr>
+              <tr><td data-l="Translator">Transpiler</td><td data-l="What it does">Converts source code from one language to another.</td></tr>
+              <tr><td data-l="Translator">Assembler</td><td data-l="What it does">Converts assembly code into machine code.</td></tr>
+              <tr><td data-l="Translator">Virtual machine</td><td data-l="What it does">Simulates a physical computer to run programs in an isolated environment.</td></tr>
+              <tr><td data-l="Translator">Linker</td><td data-l="What it does">Combines object files into a single executable or library.</td></tr>
+              <tr><td data-l="Translator">Preprocessor</td><td data-l="What it does">Processes code before compilation (for example macros and includes).</td></tr>
+              <tr><td data-l="Translator">Emulator</td><td data-l="What it does">Mimics another system, so code can run in a different environment.</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="pane" id="pg-human" hidden>
+          <p>First, <strong>what is a language?</strong> A structured system of expression and communication. Any spoken language and any programming language share that idea, but a programming language adds tools for the machine.</p>
+          <div class="tw"><table class="tbl stack">
+            <thead><tr><th></th><th>Any spoken language</th><th>Any programming language</th></tr></thead>
+            <tbody>
+              <tr><td data-l="">What it is</td><td data-l="Any spoken language">A structured system of expression and communication.</td><td data-l="Any programming language">A structured system of expression and communication, used to evaluate expressions.</td></tr>
+              <tr><td data-l="">Symbols</td><td data-l="Any spoken language">A collection of symbols, such as letters, forming words, sentences and texts.</td><td data-l="Any programming language">A collection of symbols, such as keywords, operators, functions and user data (down to 1s and 0s).</td></tr>
+              <tr><td data-l="">Syntax</td><td data-l="Any spoken language">Syntax rules for arranging words into meaningful sentences.</td><td data-l="Any programming language">Syntax rules for making an expression (a logical task).</td></tr>
+              <tr><td data-l="">Libraries</td><td data-l="Any spoken language">Libraries of literature that improve the quality of communication.</td><td data-l="Any programming language">Libraries of pre-built, reusable programs and APIs that improve coding.</td></tr>
+              <tr><td data-l="">Translator</td><td data-l="Any spoken language">Not needed.</td><td data-l="Any programming language">Translates human-readable computer language into machine-readable digital signals.</td></tr>
+              <tr><td data-l="">Supporting tools</td><td data-l="Any spoken language">Not needed.</td><td data-l="Any programming language">Work in the background, and are used by translators when building and running a program.</td></tr>
+              <tr><td data-l="">IDE or editor</td><td data-l="Any spoken language">Not needed.</td><td data-l="Any programming language">Lets you write, test and debug code, for example IDLE in Python.</td></tr>
+              <tr><td data-l="">Package manager</td><td data-l="Any spoken language">Not needed.</td><td data-l="Any programming language">Installs, uninstalls and updates proprietary or third-party libraries and dependencies (pip for Python, npm for JavaScript).</td></tr>
+              <tr><td data-l="">Purpose</td><td data-l="Any spoken language">Enables diverse modes of expression and communication.</td><td data-l="Any programming language">Enables computers to perform tasks based on coded instructions.</td></tr>
+            </tbody></table></div>
+        </section>
+
+        <section class="pane" id="pg-tools" hidden>
+          <p>Besides translators, a language installs <strong>supporting software tools</strong> that help code run. These tools work in the background, and translators use them when building and running a program.</p>
+          <ul>
+            <li><strong>IDEs</strong> to write code: code editors, debuggers, compilers and interpreters. Third-party tools can be used too.</li>
+            <li><strong>Standard built-in libraries</strong>: collections of commonly reusable programs and functions.</li>
+            <li><strong>Package managers</strong> to install, uninstall and update additional proprietary, third-party or custom packages and libraries.</li>
+          </ul>
+          <h3>Common languages and their tools</h3>
+          <p class="note">Choose a translator type to see its languages.</p>
+          <ul class="chips" id="langChips" aria-label="Translator type"></ul>
+          <div class="tw"><table class="tbl wide stack" id="langTable">
+            <thead><tr><th>Language</th><th>Owned by</th><th>Open source</th><th>Built-in IDE</th><th>Third-party IDEs</th><th>Package manager</th><th>Standard library</th></tr></thead>
+            <tbody></tbody></table></div>
+        </section>
+
+        <section class="pane" id="pg-paradigms" hidden>
+          <p>A <strong>coding paradigm</strong> is a structured approach to solving tasks. It breaks tasks down and organises them, for code quality, maintenance, performance, reusability, scalability and readability.</p>
+          <ul>
+            <li><strong>Web development:</strong> object-oriented and functional programming.</li>
+            <li><strong>Data science:</strong> functional and declarative.</li>
+            <li><strong>Real-time systems:</strong> imperative and procedural.</li>
+            <li>Modern languages support several paradigms. For example, Python supports object-oriented and functional programming.</li>
+          </ul>
+          <h3>Pick a paradigm</h3>
+          <ul class="chips" id="pdChips" aria-label="Programming paradigms"></ul>
+          <div class="pd" id="pdView" aria-live="polite"></div>
+        </section>
+
+        <section class="pane" id="pg-python" hidden>
+          <p>Try installing <strong>Python</strong> and its tools: IDLE, or a third-party editor, and its package manager <strong>pip</strong>. For the latest instructions, go to <a href="https://www.python.org/">python.org</a> and <a href="https://docs.python.org/3/">docs.python.org</a>. For starters, install only a Python <strong>interpreter</strong> and the <strong>IDLE shell</strong> to write code.</p>
+          <p class="note">Once Python is installed, expressions can run from both the Python IDLE shell and the OS shell.</p>
+
+          <h3>Verify the installation</h3>
+          <div class="code" data-copy><pre># check the version
+where python            # or 'which python' on macOS/Linux
+python --version        # or 'python3 --version' on macOS/Linux
+
+# check the installation path
+import sys; print(sys.executable)                    # in the IDLE shell
+python -c "import sys; print(sys.executable)"        # at the OS command prompt</pre></div>
+
+          <h3>Check the pre-built libraries and modules</h3>
+          <div class="code" data-copy><pre>python -c "help('modules')"                  # list all modules
+python -c "help('math')"                     # list functions and classes in the 'math' module
+python -c "import os; print(os.__file__)"    # find the file path of a module (here: os)</pre></div>
+
+          <h3>List the functions of a module</h3>
+          <div class="code" data-copy><pre>python -c "import sys; print(dir(sys))"
+# or, at the Python prompt:
+&gt;&gt;&gt; import math
+&gt;&gt;&gt; print(dir(math))</pre></div>
+
+          <h3>Manage third-party packages with pip</h3>
+          <div class="code" data-copy><pre>python -m pip list                           # list installed packages and versions
+python -m pip install &lt;package&gt;
+python -m pip uninstall &lt;package&gt;
+python -m pip install --upgrade &lt;package&gt;
+
+# example
+python -m pip install setuptools
+python -m pip uninstall setuptools
+python -m pip install --upgrade setuptools</pre></div>
+
+          <h3>Run Python code</h3>
+          <div class="code" data-copy><pre># from the command prompt or PowerShell
+python -c "print('hi, world')"
+
+# or from any Python shell prompt
+&gt;&gt;&gt; print('hi, world')</pre></div>
+
+          <h3>More configuration checks</h3>
+          <div class="code" data-copy><pre>python -c "import sys; print(sys.path)"                          # the module search path
+python -c "import sysconfig; print(sysconfig.get_paths()['purelib'])"   # default packages folder
+python -c "import math; print(dir(math))"                        # functions in a built-in module</pre></div>
+        </section>
+      </div>
+    </div></section>
+
+    <!-- ================= NI vs AI ================= -->
+    <section class="pane" id="ni-vs-ai" hidden><div class="wrap">
+      <h2>Natural Intelligence and Artificially Developed Intelligence<span class="draft">Draft to edit</span></h2>
+      <div class="def">
+        <p>A computer is <strong>any natural creation or artificial development</strong> that can compute. So a brain and a machine both compute, in different ways.</p>
+        <p><strong>AI</strong> is the simulation of human intelligence processes, including learning, reasoning and self-correction.</p>
+      </div>
+      <div class="tw"><table class="tbl stack">
+        <thead><tr><th></th><th>Natural Intelligence (NI)</th><th>Artificially Developed Intelligence (AI)</th></tr></thead>
+        <tbody>
+          <tr><td data-l="">Origin</td><td data-l="Natural Intelligence (NI)">A natural creation: it evolved in living things.</td><td data-l="Artificially Developed Intelligence (AI)">An artificial development: designed and built by humans.</td></tr>
+          <tr><td data-l="">Computes with</td><td data-l="Natural Intelligence (NI)">Biological hardware: neurons and the brain.</td><td data-l="Artificially Developed Intelligence (AI)">Electronic hardware: CPU, GPU and memory.</td></tr>
+          <tr><td data-l="">Signals</td><td data-l="Natural Intelligence (NI)">Electrical and chemical signals.</td><td data-l="Artificially Developed Intelligence (AI)">Digital electric signals: 1s and 0s.</td></tr>
+          <tr><td data-l="">Learns from</td><td data-l="Natural Intelligence (NI)">Senses, experience and surroundings.</td><td data-l="Artificially Developed Intelligence (AI)">Data and algorithms, and saved outputs that improve later evaluations.</td></tr>
+          <tr><td data-l="">Strong at</td><td data-l="Natural Intelligence (NI)">Understanding context and adapting to new situations.</td><td data-l="Artificially Developed Intelligence (AI)">Speed, accuracy and consistency.</td></tr>
+          <tr><td data-l="">Runs on</td><td data-l="Natural Intelligence (NI)">Food and rest.</td><td data-l="Artificially Developed Intelligence (AI)">Electricity.</td></tr>
+        </tbody></table></div>
+      <p class="note">Your NI page is still empty, so these rows are a starting point. Replace them with your own words.</p>
+    </div></section>
+
+    <!-- ================= EXPLORE ================= -->
+    <section class="pane" id="explore" hidden><div class="wrap">
+      <h2>Explore</h2>
+      <p>More notes live on the csallinone site. Select a topic to open it.</p>
+      <ul class="tree">
+        <li><a href="https://csallinone.wordpress.com/">csallinone home</a></li>
+        <li><a href="https://csallinone.wordpress.com/artificial-intelligence-ai/">Artificial Intelligence (AI)</a>
+          <ul>
+            <li><a href="https://csallinone.wordpress.com/operating-system-os/">Software</a>
+              <ul>
+                <li><a href="https://csallinone.wordpress.com/system-software/">System software</a>
+                  <ul>
+                    <li><a href="https://csallinone.wordpress.com/linux/">Linux (Essentials)</a>
+                      <ul>
+                        <li><a href="https://csallinone.wordpress.com/linux-training-be/">linux-training.be</a></li>
+                        <li><a href="https://csallinone.wordpress.com/android/">Android</a></li>
+                      </ul></li>
+                    <li><a href="https://csallinone.wordpress.com/ms/">Microsoft</a></li>
+                    <li><a href="https://csallinone.wordpress.com/apple/">Apple</a></li>
+                  </ul></li>
+                <li><a href="https://csallinone.wordpress.com/as/">Application software</a>
+                  <ul>
+                    <li><a href="https://csallinone.wordpress.com/db/">Database</a>
+                      <ul>
+                        <li><a href="https://csallinone.wordpress.com/rdbms/">RDBMS</a></li>
+                        <li><a href="https://csallinone.wordpress.com/nosql/">NoSQL</a></li>
+                      </ul></li>
+                  </ul></li>
+                <li><a href="https://csallinone.wordpress.com/cloud/">Cloud technology</a>
+                  <ul><li><a href="https://csallinone.wordpress.com/sf/">Salesforce</a></li></ul></li>
+              </ul></li>
+            <li><a href="https://csallinone.wordpress.com/os/">Hardware</a></li>
+          </ul></li>
+        <li><a href="https://csallinone.wordpress.com/natural-intelligence-ni/">Natural Intelligence (NI)</a></li>
+        <li><a href="https://csallinone.wordpress.com/ref/">Miscellaneous</a>
+          <ul><li><a href="https://csallinone.wordpress.com/countdown/">Y2K38 bug: the 32-bit counter</a></li></ul></li>
+      </ul>
+    </div></section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span><strong>csallinone</strong>: <span class="kiss"><b>K</b>eep <b>I</b>t <b>S</b>imple and <b>S</b>traight</span></span>
+  <a href="#top">Back to top</a>
+</div></footer>
+
+<script>
+(function(){
+  /* ---------- tabs: any .tabset with a .tabbar and .pane children ---------- */
+  var uid=0;
+  function initTabs(ts){
+    var bar=ts.querySelector(':scope > .tabbar');
+    var btns=[].slice.call(bar.querySelectorAll(':scope > button'));
+    var panes=[].slice.call(ts.querySelectorAll(':scope > .pane'));
+    var main=ts.hasAttribute('data-main');
+    uid++;
+    btns.forEach(function(b,i){
+      var id=b.getAttribute('data-tab'); b.type='button'; b.id='tab-'+uid+'-'+i;
+      b.setAttribute('role','tab'); b.setAttribute('aria-controls',id);
+      var p=document.getElementById(id); if(p){p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby',b.id);}
+    });
+    function select(i,focus,fromUser){
+      btns.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false'); b.tabIndex=(k===i)?0:-1;});
+      panes.forEach(function(p){p.hidden=(p.id!==btns[i].getAttribute('data-tab'));});
+      if(focus) btns[i].focus();
+      var sel=btns[i]; if(bar.scrollWidth>bar.clientWidth){ bar.scrollTo({left:sel.offsetLeft-(bar.clientWidth-sel.offsetWidth)/2,behavior:'smooth'}); }
+      if(main && fromUser){ try{history.replaceState(null,'','#'+btns[i].getAttribute('data-tab'));}catch(e){} }
+    }
+    btns.forEach(function(b,i){
+      b.addEventListener('click',function(){select(i,false,true); if(main){var r=ts.getBoundingClientRect(); if(r.top<0){ window.scrollTo({top:window.scrollY+r.top,behavior:'auto'}); }}});
+      b.addEventListener('keydown',function(e){
+        var n=btns.length,j=null;
+        if(e.key==='ArrowRight') j=(i+1)%n; else if(e.key==='ArrowLeft') j=(i-1+n)%n;
+        else if(e.key==='Home') j=0; else if(e.key==='End') j=n-1;
+        if(j!==null){e.preventDefault(); select(j,true,true);}
+      });
+    });
+    var start=0;
+    if(main && location.hash){ btns.forEach(function(b,k){ if('#'+b.getAttribute('data-tab')===location.hash) start=k; }); }
+    select(start,false,false);
+    if(main){ window.addEventListener('hashchange',function(){ btns.forEach(function(b,k){ if('#'+b.getAttribute('data-tab')===location.hash){ select(k,false,false); var r=ts.getBoundingClientRect(); if(r.top<0){window.scrollTo({top:window.scrollY+r.top,behavior:'auto'});} } }); }); }
+  }
+  document.querySelectorAll('.tabset').forEach(initTabs);
+
+  /* ---------- the live byte ---------- */
+  var row=document.getElementById('bitrow'), typed=document.getElementById('typed');
+  var rBin=document.getElementById('rBin'), rDec=document.getElementById('rDec'), rChr=document.getElementById('rChr');
+  var bits=[]; for(var k=0;k<8;k++){ (function(k){
+    var b=document.createElement('button'); b.type='button'; b.className='bit'; b.setAttribute('aria-pressed','false');
+    b.setAttribute('aria-label','Bit '+(8-k)+' (value '+(128>>k)+')'); b.textContent='0';
+    b.addEventListener('click',function(){ var on=b.getAttribute('aria-pressed')!=='true'; setBit(k,on); update(true); });
+    row.appendChild(b); bits.push(b); })(k); }
+  function setBit(k,on){ bits[k].setAttribute('aria-pressed',on?'true':'false'); bits[k].textContent=on?'1':'0'; }
+  function setValue(n){ for(var k=0;k<8;k++) setBit(k,!!(n&(128>>k))); }
+  function names(n){
+    var low=['null','start of heading','start of text','end of text','end of transmission','enquiry','acknowledge','bell','backspace','tab','line feed','vertical tab','form feed','carriage return','shift out','shift in','data link escape','device control 1','device control 2','device control 3','device control 4','negative acknowledge','synchronous idle','end of block','cancel','end of medium','substitute','escape','file separator','group separator','record separator','unit separator'];
+    if(n<32) return low[n]+' (control)'; if(n===32) return 'space'; if(n===127) return 'delete (control)'; if(n>127) return 'extended (beyond ASCII)'; return String.fromCharCode(n);
+  }
+  function update(fromBits){
+    var n=0; bits.forEach(function(b,k){ if(b.getAttribute('aria-pressed')==='true') n+=128>>k; });
+    rBin.textContent=n.toString(2).padStart(8,'0'); rDec.textContent=n; var c=names(n);
+    rChr.textContent=(c.length===1)?c:c; rChr.style.fontSize=(c.length>2)?'1rem':''; rChr.style.lineHeight=(c.length>2)?'1.3':'';
+    if(fromBits){ typed.value=(n>=33&&n<=126)?String.fromCharCode(n):''; }
+  }
+  typed.addEventListener('input',function(){ var v=typed.value; if(!v) return; var n=v.charCodeAt(0); if(n>255){ n=63; typed.value='?'; } setValue(n); update(false); });
+  typed.addEventListener('focus',function(){ typed.select(); });
+  setValue(65); update(false);
+
+  /* ---------- languages table with translator filter ---------- */
+  var LANGS=[
+   ['Interpreter','Python','Python Software Foundation','Yes','IDLE','PyCharm, VS Code, Jupyter','pip','math, sys, os, json, random'],
+   ['Interpreter','Ruby','Ruby Community','Yes','IRB','RubyMine, VS Code','gem','Math, File, Time, String'],
+   ['Interpreter','Bash','GNU Project','Yes','Terminal (Linux)','VS Code, JetBrains','N/A','bash-builtins, coreutils, findutils'],
+   ['Interpreter','PowerShell','Microsoft','No','Windows Terminal','VS Code','PowerShell Gallery','Microsoft.PowerShell.* modules'],
+   ['Interpreter','PHP','PHP Group','Yes','N/A','PHPStorm, VS Code','Composer','date, json, curl, PDO'],
+   ['Interpreter','Lua','Lua.org','Yes','Lua CLI','ZeroBrane Studio','LuaRocks','math, string, os, table'],
+   ['Interpreter','R','R Foundation','Yes','RStudio','Jupyter, VS Code','CRAN','stats, graphics, datasets, utils'],
+   ['Interpreter','Perl','Perl Community','Yes','Padre','VS Code, Sublime Text','CPAN','strict, warnings, File, Math'],
+   ['Compiler','C++','ISO/IEC','No','Code::Blocks','CLion, VS Code','Conan, vcpkg','Standard Template Library (STL)'],
+   ['Compiler','C','ISO/IEC','No','GCC (CLI)','Code::Blocks, VS Code','N/A','stdio.h, stdlib.h, math.h'],
+   ['Compiler','Go','Google','Yes','LiteIDE','GoLand, VS Code','go mod','fmt, math, io, os, time'],
+   ['Compiler','Swift','Apple','Yes','Xcode','AppCode, VS Code','Swift Package Manager','Foundation, SwiftUI, UIKit, Combine'],
+   ['Compiler','Java','Oracle','Yes','Eclipse','IntelliJ IDEA, NetBeans','Maven, Gradle','java.util, java.io, java.math'],
+   ['Compiler','Kotlin','JetBrains','Yes','IntelliJ IDEA','VS Code','Maven, Gradle','kotlin.collections, kotlin.math, kotlin.*'],
+   ['Compiler','Rust','Mozilla','Yes','Rust CLI','VS Code, IntelliJ IDEA','Cargo','std::io, std::fs, std::collections'],
+   ['Compiler','Objective-C','Apple','No','Xcode','AppCode, VS Code','N/A','Foundation, AppKit, CoreGraphics'],
+   ['Compiler','Haskell','Haskell Community','Yes','GHCi','VS Code','Stack, Cabal','Prelude, Data.List, System.IO'],
+   ['JIT compiler','Java (JVM)','Oracle','Yes','Eclipse','IntelliJ IDEA, NetBeans','Maven, Gradle','java.util, java.io, java.math'],
+   ['JIT compiler','C# (.NET)','Microsoft','No','Visual Studio','Rider, VS Code','NuGet','System, System.IO, System.Net'],
+   ['JIT compiler','F# (.NET)','Microsoft','Yes','Visual Studio','Rider, VS Code','NuGet','Microsoft.FSharp.Core, System'],
+   ['JIT compiler','Dart','Google','Yes','Dart CLI','IntelliJ IDEA, VS Code','pub','dart:core, dart:async, dart:io'],
+   ['JIT compiler','LuaJIT','LuaJIT Project','Yes','N/A','ZeroBrane Studio','LuaRocks','Ships with the Lua standard libraries'],
+   ['Transpiler','TypeScript','Microsoft','Yes','VS Code','WebStorm','npm','lib.dom, lib.esnext, lib.webworker'],
+   ['Transpiler','CoffeeScript','CoffeeScript Team','Yes','N/A','WebStorm, VS Code','npm','core-js, lodash, axios'],
+   ['Assembler','Assembly (x86)','Intel','No','NASM (CLI)','VS Code','N/A','N/A'],
+   ['Virtual machine','Python (PyPy)','PyPy Team','Yes','PyPy CLI','PyCharm, VS Code','pip','Ships with the Python standard library (os, sys, etc.)'],
+   ['Virtual machine','C# (.NET Core)','Microsoft','Yes','Visual Studio','Rider, VS Code','NuGet','System, System.IO, System.Linq'],
+   ['Virtual machine','JVM languages','Oracle','Yes','Eclipse','IntelliJ IDEA, NetBeans','Maven, Gradle','java.util, java.io, java.math'],
+   ['Linker','C','ISO/IEC','No','GCC (CLI)','Code::Blocks, VS Code','N/A','stdio.h, stdlib.h, math.h'],
+   ['Linker','C++','ISO/IEC','No','Code::Blocks','CLion, VS Code','Conan, vcpkg','Standard Template Library (STL)'],
+   ['Preprocessor','C','ISO/IEC','No','GCC (CLI)','Code::Blocks, VS Code','N/A','stdio.h, stdlib.h, math.h'],
+   ['Preprocessor','C++','ISO/IEC','No','Code::Blocks','CLion, VS Code','Conan, vcpkg','Standard Template Library (STL)'],
+   ['Emulator','JavaScript (Node)','OpenJS Foundation','Yes','Node CLI','VS Code, WebStorm','npm','fs, http, path, os']
+  ];
+  var TYPES=['Interpreter','Compiler','JIT compiler','Transpiler','Assembler','Virtual machine','Linker','Preprocessor','Emulator'];
+  var chipBox=document.getElementById('langChips'), tbody=document.querySelector('#langTable tbody');
+  var heads=['Language','Owned by','Open source','Built-in IDE','Third-party IDEs','Package manager','Standard library'];
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function showLangs(t){
+    chipBox.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===t?'true':'false');});
+    tbody.innerHTML=LANGS.filter(function(r){return t==='All'||r[0]===t;}).map(function(r){
+      return '<tr>'+r.slice(1).map(function(c,i){return '<td data-l="'+heads[i]+'">'+esc(c)+'</td>';}).join('')+'</tr>';}).join('');
+  }
+  ['All'].concat(TYPES).forEach(function(t){
+    var li=document.createElement('li'), b=document.createElement('button');
+    b.type='button'; b.setAttribute('data-t',t); b.setAttribute('aria-pressed','false');
+    b.textContent=t==='All'?'All ('+LANGS.length+')':t+' ('+LANGS.filter(function(r){return r[0]===t;}).length+')';
+    b.addEventListener('click',function(){showLangs(t);}); li.appendChild(b); chipBox.appendChild(li);
+  });
+  showLangs('Interpreter');
+
+  /* ---------- paradigm viewer ---------- */
+  var PD=[
+   ['Procedural','A sequence of instructions, or steps, to solve a problem. Uses procedures and functions and follows a top-down approach.','C, Pascal, Fortran','C','int add(int a, int b) { return a + b; }'],
+   ['Object-oriented','Organises code into objects that have properties and behaviours. Uses classes and objects, and supports inheritance and encapsulation.','Java, Python, C++','Python','class Dog:\n    def bark(self):\n        print("Woof!")'],
+   ['Functional','Uses pure functions and avoids shared state and mutable data. Emphasises immutability, higher-order functions and recursion.','Haskell, Lisp, F#','Haskell','square x = x * x'],
+   ['Logical','Solves problems through formal logic and relationships. Uses rules and facts to infer conclusions.','Prolog','Prolog','likes(mary, pizza).'],
+   ['Declarative','Describes what the program should accomplish, not how. Specifies the result rather than the steps.','SQL, HTML, CSS','SQL','SELECT * FROM users WHERE age > 18;'],
+   ['Event-driven','Responds to events such as user actions or sensor outputs. Based on event handlers or listeners, with asynchronous execution.','JavaScript, C#, VB.NET','JavaScript','button.onclick = function() { alert("Clicked!"); }'],
+   ['Concurrent','Lets multiple processes run at the same time. Uses threads, synchronisation and parallel execution.','Java, Go, Erlang','Go','go sayHello()'],
+   ['Scripting','Automates tasks or extends applications. Lightweight, often interpreted, and easy to integrate with other code.','Python, Ruby, Perl','Python','print("Hello, World!")'],
+   ['Aspect-oriented','Separates cross-cutting concerns such as logging or security. Uses "aspects" to inject behaviour into existing code.','AspectJ, PostSharp','AspectJ','@Before("execution(* *.*(..))")\npublic void log() { ... }'],
+   ['Symbolic','Manipulates symbols and expressions rather than numeric data. Handles symbolic computation, AI and pattern matching.','Lisp, Wolfram Language','Lisp','(setq x 10)'],
+   ['Data-driven','Transforms data structures rather than controlling flow. Data manipulation takes precedence over algorithmic steps.','R, MATLAB','R','data <- c(1, 2, 3, 4)'],
+   ['Reactive','Responds to changes in data and passes updates on automatically. Uses streams and observable patterns.','RxJava, ReactiveX','RxJava','Observable.just("Hello, Reactive!")'],
+   ['Generic','Uses algorithms that work on many data types, which allows code reuse across types.','C++, Rust, D','C++','template <typename T>\nT add(T a, T b) { return a + b; }'],
+   ['Automata-based','Uses state machines to model behaviour. Represents states and transitions for finite state machines.','Stateflow, Ptolemy','Pseudo-code','state = START\nif event == CLICK then state = PROCESS'],
+   ['Flow-based','Uses a directed graph to represent data flow. Emphasises the movement of data through processes.','Node-RED, LabVIEW','Node-RED','Connect nodes with wires to define the flow'],
+   ['Constraint','Solves problems by defining constraints rather than instructions. Specifies relationships among variables.','Prolog, MiniZinc','MiniZinc','var int: x;\nconstraint x > 10;'],
+   ['Multi-paradigm','Combines several paradigms to use their strengths. Gives the flexibility to mix approaches in one program.','Python, C++, JavaScript','Python','class Person:\n    def __init__(self, name):\n        self.name = name'],
+   ['Meta-programming','Writes code that generates or manipulates other code. Uses macros, code introspection or reflection.','Lisp, Python','Python','def decorator(func):\n    return lambda: "Hello " + func()']
+  ];
+  var pdChips=document.getElementById('pdChips'), pdView=document.getElementById('pdView');
+  function showPd(i){
+    pdChips.querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false');});
+    var p=PD[i];
+    pdView.innerHTML='<h3>'+esc(p[0])+' programming</h3><p>'+esc(p[1])+'</p><p class="langs"><strong>Example languages:</strong> '+esc(p[2])+'</p>'+
+      '<div class="code"><pre>'+esc(p[4])+'</pre></div><p class="note">'+esc(p[3])+' example</p>';
+  }
+  PD.forEach(function(p,i){
+    var li=document.createElement('li'), b=document.createElement('button');
+    b.type='button'; b.setAttribute('aria-pressed','false'); b.textContent=p[0]; b.addEventListener('click',function(){showPd(i);});
+    li.appendChild(b); pdChips.appendChild(li);
+  });
+  showPd(0);
+
+  /* ---------- copy buttons on code blocks ---------- */
+  document.querySelectorAll('.code[data-copy]').forEach(function(c){
+    c.classList.add('has-copy');
+    var b=document.createElement('button'); b.type='button'; b.className='copy'; b.textContent='Copy'; c.appendChild(b);
+    b.addEventListener('click',function(){
+      var text=c.querySelector('pre').textContent;
+      function done(){ b.textContent='Copied'; setTimeout(function(){b.textContent='Copy';},1400); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){}); }
+      else{ var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); try{document.execCommand('copy'); done();}catch(e){} document.body.removeChild(t); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

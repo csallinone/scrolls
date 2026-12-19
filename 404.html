@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — csallinone</title>
+<meta name="robots" content="noindex">
+<script>
+/* Old addresses that moved. Left side: old path. Right side: new path. Add a line here whenever you move a file. */
+(function () {
+  var base = "/scrolls/";
+  var moved = {
+    "AZ-900_practicalApproach.pdf": "cloud/az-900-practical-approach.pdf",
+    "Cybersecurity.pdf": "security/cybersecurity.pdf",
+    "Cybersecurity.htm": "security/cybersecurity.html",
+    "Cybersecurity.mht": "security/cybersecurity.html",
+    "studyhub.html": "index.html",
+    "csallinone-main1.html": "index.html",
+    "PostgreSQL18.htm": "index.html",
+    "coding_c.html": "index.html",
+    "csaio/pro/wd/balanceSheet": "web-design/balance-sheet/",
+    "csaio/pro/wd/boxModel": "web-design/rothko-painting/",
+    "csaio/pro/wd/coffeeMenu": "web-design/cafe-menu/",
+    "csaio/pro/wd/colorMaster": "web-design/colored-markers/",
+    "csaio/pro/wd/cpa": "web-design/cat-photo-app/",
+    "csaio/pro/wd/flexBox": "web-design/photo-gallery/",
+    "csaio/pro/wd/htmlcssquiz": "web-design/accessibility-quiz/",
+    "csaio/pro/wd/nutritionLabel": "web-design/nutrition-label/",
+    "csaio/pro/wd/regForm": "web-design/registration-form/"
+  };
+  var p = decodeURIComponent(location.pathname);
+  if (p.indexOf(base) !== 0) return;
+  p = p.slice(base.length).replace(/\/index\.html$/, "").replace(/\/$/, "");
+  if (moved[p]) location.replace(base + moved[p] + location.hash);
+})();
+</script>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#202124;--muted:#5f6368;--brand:#1a73e8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#202124;--ink:#e8eaed;--muted:#9aa0a6;--brand:#8ab4f8}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:20px}
+h1{font-size:1.6rem;margin:0 0 8px}p{color:var(--muted);margin:0 0 22px}
+a{display:inline-block;background:var(--brand);color:var(--bg);text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Page not found</h1>
+<p>This page may have moved. Everything is listed on the main menu.</p>
+<a href="/scrolls/">Go to the csallinone menu</a>
+</main>
+</body>
+</html>

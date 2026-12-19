@@ -213,11 +213,11 @@ var CSA = {home:"index.html", side:"right", icon:false, inline:false, theme:true
    file to GitHub to make them permanent for every device.
    ====================================================================== */
 /*DATA-START*/
-const DATA_VERSION = 2;
+const DATA_VERSION = 3;
 const DEFAULT_LIBRARY = [
   {"name":"Cloud","items":[{"name":"AZ-900 Study Notes","href":"cloud/az-900.html"},{"name":"AZ-900: A Practical Approach (PDF)","href":"cloud/az-900-practical-approach.pdf"}]},
   {"name":"Databases","items":[{"name":"Oracle SQL: Beginner to Advanced","href":"databases/oracle-sql.html"}]},
-  {"name":"Foundations","items":[{"name":"Introduction to csallinone","href":"intro.html"}]},
+  {"name":"Start Here","pin":true,"items":[{"name":"What is csallinone? Read this first","href":"intro.html"}]},
   {"name":"Programming","items":[{"name":"Coding in Python","href":"programming/python.html"}]},
   {"name":"Security","items":[{"name":"Cybersecurity","href":"security/cybersecurity.html"},{"name":"Cybersecurity (PDF)","href":"security/cybersecurity.pdf"}]},
   {"name":"Web Design","items":[{"name":"Cat Photo App (HTML basics)","href":"web-design/cat-photo-app/"},{"name":"Cafe Menu (CSS basics)","href":"web-design/cafe-menu/"},{"name":"Colored Markers (CSS colors)","href":"web-design/colored-markers/"},{"name":"Registration Form (HTML forms)","href":"web-design/registration-form/"},{"name":"Accessibility Quiz","href":"web-design/accessibility-quiz/"},{"name":"Balance Sheet (tables)","href":"web-design/balance-sheet/"},{"name":"Rothko Painting (box model)","href":"web-design/rothko-painting/"},{"name":"Photo Gallery (flexbox)","href":"web-design/photo-gallery/"},{"name":"Nutrition Label (typography)","href":"web-design/nutrition-label/"}]}
@@ -239,7 +239,7 @@ try {
 } catch (e) {}
 
 function sortAll(){
-  lib.sort((a, b) => cmp(a.name, b.name));
+  lib.sort((a, b) => ((b.pin ? 1 : 0) - (a.pin ? 1 : 0)) || cmp(a.name, b.name));   // pinned categories (pin:true) stay on top
   lib.forEach(c => c.items.sort((a, b) => cmp(a.name, b.name)));
 }
 function persist(){

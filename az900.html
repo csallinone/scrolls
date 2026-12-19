@@ -5,34 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AZ-900 study notes: cloud concepts and Azure services</title>
 <meta name="description" content="One-page AZ-900 reference with search and a 50-question practice exam: cloud concepts, service and deployment models, benefits, Azure architecture and a services and tools table.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5cab'/%3E%3Cpath d='M14 46 28 16h8l14 30h-9l-3-7H26l-3 7zm14-14h8l-4-10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d1117'/%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%233ddc84' stroke-width='4'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='Verdana,Arial,sans-serif' font-weight='800' font-size='36' fill='%233ddc84'%3ECS%3C/text%3E%3C/svg%3E">
+<script>(function(){var t;try{t=localStorage.getItem("csallinone-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <style>
 :root{
-  --paper:#f6f8fb; --card:#ffffff; --ink:#162230; --muted:#53626f; --line:#d6dfe8;
-  --blue:#0b5cab; --blue-soft:#e4eefa; --head:#e9f0f8;
-  --you:#b95309; --you-soft:#fde9d5; --prov:#0b5cab; --prov-soft:#dce9f8;
-  --focus:#0b5cab; --mark:#fff0a8;
-  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Cambria,serif;
-  --sans:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+  --paper:#fff; --card:#fff; --ink:#202124; --muted:#5f6368; --line:#dadce0;
+  --blue:#1a73e8; --blue-soft:#e8f0fe; --head:#f1f3f4; --link:#1a0dab;
+  --you:#b06000; --you-soft:#fef7e0; --prov:#1a73e8; --prov-soft:#e8f0fe;
+  --focus:#1a73e8; --mark:#fff0a8;
+  --serif:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 :root[data-theme="dark"]{
-  --paper:#0e1620; --card:#152130; --ink:#e7eef5; --muted:#9db0c2; --line:#2a3b4d;
-  --blue:#74b6f4; --blue-soft:#183049; --head:#1b2c40;
-  --you:#f2a65f; --you-soft:#3b2a18; --prov:#74b6f4; --prov-soft:#1a3350;
-  --focus:#74b6f4; --mark:#5b4d12;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0e1620; --card:#152130; --ink:#e7eef5; --muted:#9db0c2; --line:#2a3b4d;
-    --blue:#74b6f4; --blue-soft:#183049; --head:#1b2c40;
-    --you:#f2a65f; --you-soft:#3b2a18; --prov:#74b6f4; --prov-soft:#1a3350;
-    --focus:#74b6f4; --mark:#5b4d12;
-  }
+  color-scheme:dark;
+  --paper:#202124; --card:#292a2d; --ink:#e8eaed; --muted:#9aa0a6; --line:#3c4043;
+  --blue:#8ab4f8; --blue-soft:#283548; --head:#303134; --link:#8ab4f8;
+  --you:#fdd663; --you-soft:#352d17; --prov:#8ab4f8; --prov-soft:#283548;
+  --focus:#8ab4f8; --mark:#5b4d12;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-text-size-adjust:100%}
-a{color:var(--blue)}
+a{color:var(--link)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:#fff;padding:8px 14px;border-radius:6px;z-index:50}
 .skip:focus{left:8px}
@@ -40,6 +35,7 @@ a{color:var(--blue)}
 /* page frame */
 .frame{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 48px;max-width:1240px;margin:0 auto;padding:0 28px}
 .side{position:sticky;top:0;align-self:start;height:100vh;padding:34px 0 24px;overflow:auto}
+.side .home{display:inline-block;font-size:.85rem;color:var(--muted);text-decoration:none;margin:0 0 8px}.side .home:hover{color:var(--blue)}
 .side .brand{font:700 1.15rem/1.25 var(--serif);margin:0 0 22px;color:var(--ink)}
 .side nav a{display:block;padding:6px 12px;margin:0 0 2px -12px;border-left:3px solid transparent;color:var(--muted);text-decoration:none;font-size:.95rem;line-height:1.35}
 .side nav a:hover{color:var(--ink)}
@@ -103,13 +99,13 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .resp .summary{margin:16px 0 0;font-size:1rem;max-width:68ch}
 .resp .fine{margin:6px 0 0;color:var(--muted);font-size:.9rem}
 
+footer .csa{margin:18px 0 0;text-align:center;font-size:.8rem;max-width:none}footer .csa small{display:block;margin-top:4px;opacity:.85}
 footer{margin-top:70px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 
 
 /* colour palette and tabs */
 :root{--c1:#0b5cab;--c1s:#e2eefa;--c2:#0f766e;--c2s:#dcf3ef;--c3:#b45309;--c3s:#fdecd3;--c4:#6d4aaf;--c4s:#ece5f8;--c5:#be3455;--c5s:#fbe4ea;--c6:#2f7d32;--c6s:#e3f3e3;--c7:#3b4cc0;--c7s:#e4e8fb;--c8:#7a5c2e;--c8s:#f1eadf}
 :root[data-theme="dark"]{--c1:#74b6f4;--c1s:#183049;--c2:#5fd3c6;--c2s:#14332f;--c3:#f2a65f;--c3s:#3b2a18;--c4:#b79cf0;--c4s:#2a2142;--c5:#f48aa4;--c5s:#3d1f29;--c6:#7fd27f;--c6s:#1d3320;--c7:#8ea2ff;--c7s:#1f2547;--c8:#d2b27a;--c8s:#33291a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c1:#74b6f4;--c1s:#183049;--c2:#5fd3c6;--c2s:#14332f;--c3:#f2a65f;--c3s:#3b2a18;--c4:#b79cf0;--c4s:#2a2142;--c5:#f48aa4;--c5s:#3d1f29;--c6:#7fd27f;--c6s:#1d3320;--c7:#8ea2ff;--c7s:#1f2547;--c8:#d2b27a;--c8s:#33291a}}
 .c1{--tc:var(--c1);--ts:var(--c1s)}.c2{--tc:var(--c2);--ts:var(--c2s)}.c3{--tc:var(--c3);--ts:var(--c3s)}.c4{--tc:var(--c4);--ts:var(--c4s)}
 .c5{--tc:var(--c5);--ts:var(--c5s)}.c6{--tc:var(--c6);--ts:var(--c6s)}.c7{--tc:var(--c7);--ts:var(--c7s)}.c8{--tc:var(--c8);--ts:var(--c8s)}
 
@@ -151,8 +147,7 @@ body.searching .tablist{display:none}
 .btn{font:inherit;font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--blue)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-:root[data-theme="dark"] .btn.primary{color:#0e1620}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#0e1620}}
+:root[data-theme="dark"] .btn.primary{color:var(--paper)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .xcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:20px 0}
 .xcard h3{margin:0 0 10px}
@@ -221,7 +216,8 @@ details.key table{margin:6px 0 16px;font-size:.92rem}
 @media (max-width:960px){
   .frame{display:block;padding:0 18px}
   .side{position:sticky;top:0;z-index:20;height:auto;padding:10px 0;background:var(--paper);border-bottom:1px solid var(--line);margin:0 -18px;padding-left:18px;padding-right:18px}
-  .side .brand,.side .tools .hint{display:none}
+  .side .brand,.side .tools .hint,.side .home .hl,.side .theme .tl{display:none}
+  .side .home{margin:0;font-size:1.1rem;flex:none}
   .side nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
   .side nav a{flex:none;margin:0;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap;border-left-width:1px}
   .side nav a[aria-current="true"]{border-color:var(--blue)}
@@ -272,6 +268,7 @@ details.key table{margin:6px 0 16px;font-size:.92rem}
 <a class="skip" href="#content">Skip to content</a>
 <div class="frame">
   <aside class="side">
+    <a class="home" href="main.html" aria-label="csallinone main menu">&larr;<span class="hl"> csallinone</span></a>
     <p class="brand">AZ-900 study notes</p>
     <nav aria-label="Sections" id="toc">
       <a href="#cloud">Cloud concepts</a>
@@ -283,7 +280,7 @@ details.key table{margin:6px 0 16px;font-size:.92rem}
       <a href="#exam">Practice exam</a>
     </nav>
     <div class="tools">
-      <button class="theme" id="themeBtn" type="button" aria-label="Switch colour theme">Switch theme</button>
+      <button class="theme" id="themeBtn" type="button">Dark theme</button>
       <p class="hint">Press / to search.</p>
     </div>
   </aside>
@@ -378,7 +375,7 @@ details.key table{margin:6px 0 16px;font-size:.92rem}
       <p class="fine">These are original practice questions written for these notes. They are not real exam questions, and the real exam uses other wording and extra formats such as drag and drop. The pass mark on the real exam is 700 on a scale of 1 to 1000. That scale is not a simple percentage, so treat your score here as a guide only.</p>
     </section>
 
-    <footer>Study notes for the Microsoft AZ-900 exam. Service names and features change, so check Microsoft Learn for the current exam skills.</footer>
+    <footer>Study notes for the Microsoft AZ-900 exam. Service names and features change, so check Microsoft Learn for the current exam skills.<p class="csa">&copy; csallinone&trade;. All rights reserved.<small>Independent study notes, for learning only. Not affiliated with or endorsed by any company or product mentioned. All other names belong to their owners.</small></p></footer>
   </main>
 </div>
 
@@ -388,14 +385,14 @@ details.key table{margin:6px 0 16px;font-size:.92rem}
 
   /* theme */
   var btn=document.getElementById('themeBtn');
-  try{var saved=localStorage.getItem('az900-theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
-  btn.addEventListener('click',function(){
-    var cur=root.getAttribute('data-theme');
-    if(!cur) cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-    var next=cur==='dark'?'light':'dark';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('az900-theme',next);}catch(e){}
-  });
+  function setTheme(t,save){
+    root.setAttribute('data-theme',t);
+    if(save){try{localStorage.setItem('csallinone-theme',t);}catch(e){}}
+    var d=t==='dark'; btn.innerHTML=(d?'\u2600\uFE0E':'\u263E\uFE0E')+'<span class="tl"> '+(d?'Light':'Dark')+' theme</span>'; btn.setAttribute('aria-label',d?'Light theme':'Dark theme');
+  }
+  setTheme(root.getAttribute('data-theme')||'light');
+  btn.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark',true);});
+  window.addEventListener('storage',function(e){if(e.key==='csallinone-theme'&&e.newValue)setTheme(e.newValue);});
 
   /* tab sets */
   var searching=false;

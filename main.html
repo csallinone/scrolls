@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>csallinone</title>
+<meta name="description" content="csallinone — Computer Science all-in-one. Keep It Simple and Straight.">
+<style>
+:root{--bg:#fff;--ink:#202124;--muted:#5f6368;--line:#dadce0;--link:#1a0dab;--brand:#1a73e8;--soft:#f1f3f4;--pill:#e8f0fe;--pill-ink:#1967d2;--err:#c5221f;--shadow:0 1px 6px rgba(32,33,36,.28)}
+@media (prefers-color-scheme:dark){:root{--bg:#202124;--ink:#e8eaed;--muted:#9aa0a6;--line:#3c4043;--link:#8ab4f8;--brand:#8ab4f8;--soft:#303134;--pill:#2b3a55;--pill-ink:#aecbfa;--err:#f28b82;--shadow:0 1px 6px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.hero{text-align:center;padding:9vh 0 22px}
+.brand{font-size:clamp(2.4rem,9vw,3.6rem);font-weight:700;letter-spacing:-.03em;margin:0}
+.tag{margin:4px 0 24px;color:var(--muted);font-size:.95rem}
+.tag b{color:var(--brand)}
+.search{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px 6px 2px 20px;background:var(--bg);max-width:640px;margin:0 auto}
+.search:hover,.search:focus-within{box-shadow:var(--shadow);border-color:transparent}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;padding:12px 4px}
+.search input::-webkit-search-cancel-button{display:none}
+.go{border:0;background:transparent;color:var(--muted);cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.go:hover{background:var(--soft);color:var(--brand)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.bar{display:none;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:16px 0 0;font-size:.9rem}
+.bar.on{display:flex}
+.bar .state{color:var(--brand);font-weight:600}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+.btn.danger{color:var(--err);border-color:var(--err)}
+
+main{padding:8px 0 70px}
+.cat{margin-top:26px}
+.cat h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.row{display:flex;align-items:center;gap:4px}
+.row a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--link);padding:9px 10px;border-radius:10px;min-width:0}
+.row a span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.05rem}
+.row a:hover{background:var(--soft)}
+.row a:hover span.t{text-decoration:underline}
+.pill{flex:none;background:var(--pill);color:var(--pill-ink);border-radius:999px;font-size:.8rem;font-weight:600;padding:3px 14px}
+.dots{flex:none;border:0;background:transparent;color:var(--muted);cursor:pointer;width:32px;height:32px;border-radius:50%;font-size:1.25rem;line-height:1}
+.dots:hover{background:var(--soft);color:var(--ink)}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+.empty.on{display:block}
+
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.veil.on{display:flex}
+.modal{background:var(--bg);color:var(--ink);border-radius:16px;width:100%;max-width:420px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 12px;font-size:1.1rem}
+.modal label{display:block;font-size:.82rem;color:var(--muted);margin:12px 0 4px}
+.modal input,.modal select,.modal textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:9px 10px}
+.modal textarea{min-height:150px;font:.8rem/1.4 ui-monospace,Menlo,Consolas,monospace}
+.inline{display:flex;gap:8px}
+.inline input{flex:1}
+.msg{min-height:1.3em;margin-top:10px;font-size:.88rem;color:var(--err)}
+.msg.ok{color:var(--brand)}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.actions .left{margin-right:auto}
+.note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1 class="brand">csallinone</h1>
+    <p class="tag"><b>K</b>eep <b>I</b>t <b>S</b>imple and <b>S</b>traight</p>
+    <form class="search" id="form" role="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Search topics" aria-label="Search topics" enterkeyhint="search">
+      <button class="go" type="submit" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </form>
+    <div class="bar" id="bar">
+      <span class="state">Edit mode</span>
+      <button class="btn" id="bAdd" type="button">+ Add</button>
+      <button class="btn" id="bSave" type="button">Download main.html</button>
+      <button class="btn" id="bCopy" type="button">Copy data</button>
+      <button class="btn" id="bReset" type="button">Reset</button>
+      <button class="btn primary" id="bDone" type="button">Done</button>
+    </div>
+  </div>
+  <main id="list" aria-live="polite"></main>
+  <p class="empty" id="empty">No matching topics.</p>
+</div>
+
+<div class="veil" id="veil"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"></div></div>
+
+<script>
+/* ======================================================================
+   Your list lives between the two DATA lines. In edit mode (type  menu edit
+   in the search box and press search) you can add, rename, move and delete.
+   Edits are kept in THIS browser. Press "Download main.html" and upload the
+   file to GitHub to make them permanent for every device.
+   ====================================================================== */
+/*DATA-START*/
+const DATA_VERSION = 1;
+const DEFAULT_LIBRARY = [
+  {"name":"Cloud","items":[{"name":"AZ-900 Study Notes","href":"az900.html"}]},
+  {"name":"Cybersecurity","items":[{"name":"Cybersecurity (PDF)","href":"Cybersecurity.pdf"},{"name":"Cybersecurity (web version)","href":"Cybersecurity.htm"}]},
+  {"name":"Databases","items":[{"name":"Oracle SQL: Beginner to Advanced","href":"oraclesql.html"},{"name":"PostgreSQL 18","href":"PostgreSQL18.htm"}]},
+  {"name":"Foundations","items":[{"name":"Introduction to csallinone","href":"csallinone-intro.html"}]},
+  {"name":"Programming","items":[{"name":"Coding in C","href":"coding_c.html"},{"name":"Coding in Python","href":"coding_python.html"}]}
+];
+/*DATA-END*/
+
+const $ = (s) => document.querySelector(s);
+const KEY = "csallinone-library";
+const cmp = (a, b) => a.localeCompare(b, undefined, {sensitivity:"base", numeric:true});
+const esc = (t) => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = (t) => String(t).trim().replace(/\s+/g, " ").toLowerCase();
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+let lib = clone(DEFAULT_LIBRARY), editing = false;
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (saved && saved.base === DATA_VERSION && Array.isArray(saved.data)) lib = saved.data;
+  else if (saved) localStorage.removeItem(KEY);   // the published file changed: use it
+} catch (e) {}
+
+function sortAll(){
+  lib.sort((a, b) => cmp(a.name, b.name));
+  lib.forEach(c => c.items.sort((a, b) => cmp(a.name, b.name)));
+}
+function persist(){
+  sortAll();
+  try { localStorage.setItem(KEY, JSON.stringify({base: DATA_VERSION, data: lib})); }
+  catch (e) { toast("Could not save in this browser. Use Download main.html."); }
+  render();
+}
+
+/* ---------- list ---------- */
+function render(){
+  sortAll();
+  const term = norm($("#q").value);
+  let shown = 0, html = "";
+  lib.forEach((c, ci) => {
+    const items = c.items.map((it, ii) => ({it, ii})).filter(({it}) => !term || norm(it.name + " " + c.name).includes(term));
+    if (!items.length && (term || !editing)) return;
+    html += `<section class="cat"><h2>${editing ? `<button class="dots" data-act="cat" data-c="${ci}" aria-label="Edit category ${esc(c.name)}">⋮</button>` : ""}${esc(c.name)}</h2>`;
+    items.forEach(({it, ii}) => {
+      shown++;
+      html += `<div class="row">${editing ? `<button class="dots" data-act="topic" data-c="${ci}" data-i="${ii}" aria-label="Edit ${esc(it.name)}">⋮</button>` : ""}
+        <a href="${esc(it.href)}"><span class="t">${esc(it.name)}</span><span class="pill" aria-hidden="true">Open</span></a></div>`;
+    });
+    html += `</section>`;
+  });
+  $("#list").innerHTML = html;
+  $("#empty").classList.toggle("on", !shown && !!term);
+}
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest(".dots"); if (!b) return;
+  const c = lib[+b.dataset.c];
+  if (b.dataset.act === "cat") formCategory(c); else formTopic(c, c.items[+b.dataset.i]);
+});
+
+/* ---------- search + hidden command ---------- */
+$("#q").addEventListener("input", render);
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = norm($("#q").value);
+  if (v === "menu edit"){ setEditing(true); return; }
+  if (v === "menu done"){ setEditing(false); return; }
+  const links = [...document.querySelectorAll(".row a")];
+  if (links.length === 1) location.href = links[0].getAttribute("href");
+});
+function setEditing(on){
+  editing = on; $("#q").value = ""; $("#bar").classList.toggle("on", on); render();
+}
+$("#bDone").addEventListener("click", () => setEditing(false));
+
+/* ---------- modal helpers ---------- */
+function openModal(html){ $("#modal").innerHTML = html; $("#veil").classList.add("on"); const f = $("#modal input, #modal select, #modal textarea"); if (f) f.focus(); }
+function closeModal(){ $("#veil").classList.remove("on"); $("#modal").innerHTML = ""; }
+$("#veil").addEventListener("mousedown", e => { if (e.target.id === "veil") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+function say(t, ok){ const m = $("#msg"); if (m){ m.textContent = t; m.className = "msg" + (ok ? " ok" : ""); } }
+function toast(t){ openModal(`<h3 id="mt">Note</h3><p>${esc(t)}</p><div class="actions"><button class="btn primary" data-x="close">OK</button></div>`); }
+$("#modal").addEventListener("click", e => { if (e.target.dataset.x === "close") closeModal(); });
+
+/* ---------- validation ---------- */
+const HREF_OK = /^(?:https?:\/\/[^\s"'<>]+|(?![a-z][a-z0-9+.\-]*:)[^\s"'<>]+)$/i;
+const catExists = (name, except) => lib.some(c => c !== except && norm(c.name) === norm(name));
+const topicExists = (name, except) => lib.some(c => c.items.some(i => i !== except && norm(i.name) === norm(name)));
+const hrefExists = (href, except) => lib.some(c => c.items.some(i => i !== except && i.href.trim().toLowerCase() === href.trim().toLowerCase()));
+function checkName(n){ n = n.trim(); return !n ? "Please type a name." : n.length > 70 ? "Name is too long (70 characters max)." : ""; }
+function checkHref(h){ h = h.trim(); return !h ? "Please type the file name, for example az900.html." : !HREF_OK.test(h) ? "File name cannot contain spaces, and must be a file or an http(s) link." : ""; }
+
+/* ---------- add ---------- */
+function formAdd(){
+  const has = lib.length > 0;
+  openModal(`<h3 id="mt">Add</h3>
+    <label for="fc">Category</label>
+    ${has ? `<select id="fc">${lib.map(c => `<option>${esc(c.name)}</option>`).join("")}<option value="__new">+ New category…</option></select>` : ""}
+    <div class="inline" id="newcat" style="${has ? "display:none;margin-top:8px" : ""}">
+      <input id="fn" placeholder="New category name" maxlength="70"><button class="btn" id="plus" type="button" title="Add this category only">+</button>
+    </div>
+    <label for="ft">Topic name</label><input id="ft" maxlength="70" placeholder="Example: AZ-900 Study Notes">
+    <label for="fh">File name or link</label><input id="fh" placeholder="Example: az900.html" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="msg" id="msg" role="alert"></div>
+    <div class="actions"><button class="btn" data-x="close">Cancel</button><button class="btn primary" id="ok">Save topic</button></div>`);
+  const sel = $("#fc");
+  if (sel) sel.addEventListener("change", () => { $("#newcat").style.display = sel.value === "__new" ? "flex" : "none"; if (sel.value === "__new") $("#fn").focus(); });
+  const catName = () => (!sel || sel.value === "__new") ? $("#fn").value.trim() : sel.value;
+  const isNew = () => !sel || sel.value === "__new";
+  $("#plus").onclick = () => {
+    const n = $("#fn").value, err = checkName(n);
+    if (err) return say(err);
+    if (catExists(n)) return say("That category already exists. Choose it from the list.");
+    lib.push({name: n.trim(), items: []}); persist(); formAdd(); say(`Category "${n.trim()}" added.`, true);
+    const s2 = $("#fc"); if (s2) s2.value = n.trim();
+  };
+  $("#ok").onclick = () => {
+    const t = $("#ft").value, h = $("#fh").value;
+    if (isNew()){ const e1 = checkName($("#fn").value); if (e1) return say("Category: " + e1); if (catExists($("#fn").value)) return say("That category already exists. Choose it from the list."); }
+    const e2 = checkName(t); if (e2) return say("Topic: " + e2);
+    if (topicExists(t)) return say("That topic already exists.");
+    const e3 = checkHref(h); if (e3) return say(e3);
+    if (hrefExists(h)) return say("That file is already linked to another topic.");
+    let cat = lib.find(c => norm(c.name) === norm(catName()));
+    if (!cat){ cat = {name: catName().trim(), items: []}; lib.push(cat); }
+    cat.items.push({name: t.trim(), href: h.trim()});
+    persist(); closeModal();
+  };
+}
+$("#bAdd").addEventListener("click", formAdd);
+
+/* ---------- edit / delete ---------- */
+function formCategory(c){
+  openModal(`<h3 id="mt">Edit category</h3>
+    <label for="fn">Category name</label><input id="fn" maxlength="70" value="${esc(c.name)}">
+    <p class="note">${c.items.length} topic${c.items.length === 1 ? "" : "s"} in this category.</p>
+    <div class="msg" id="msg" role="alert"></div>
+    <div class="actions"><button class="btn danger left" id="del">Delete</button><button class="btn" data-x="close">Cancel</button><button class="btn primary" id="ok">Save</button></div>`);
+  $("#ok").onclick = () => {
+    const n = $("#fn").value, err = checkName(n); if (err) return say(err);
+    if (catExists(n, c)) return say("That category already exists.");
+    c.name = n.trim(); persist(); closeModal();
+  };
+  $("#del").onclick = () => {
+    if ($("#del").dataset.sure !== "1"){ $("#del").dataset.sure = "1"; $("#del").textContent = c.items.length ? `Yes, delete with ${c.items.length} topic${c.items.length === 1 ? "" : "s"}` : "Yes, delete"; return say("Tap again to confirm. This cannot be undone."); }
+    lib.splice(lib.indexOf(c), 1); persist(); closeModal();
+  };
+}
+function formTopic(c, it){
+  openModal(`<h3 id="mt">Edit topic</h3>
+    <label for="fc">Category</label><select id="fc">${lib.map(x => `<option${x === c ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>
+    <label for="ft">Topic name</label><input id="ft" maxlength="70" value="${esc(it.name)}">
+    <label for="fh">File name or link</label><input id="fh" value="${esc(it.href)}" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="msg" id="msg" role="alert"></div>
+    <div class="actions"><button class="btn danger left" id="del">Delete</button><button class="btn" data-x="close">Cancel</button><button class="btn primary" id="ok">Save</button></div>`);
+  $("#ok").onclick = () => {
+    const t = $("#ft").value, h = $("#fh").value;
+    const e1 = checkName(t); if (e1) return say(e1);
+    if (topicExists(t, it)) return say("That topic already exists.");
+    const e2 = checkHref(h); if (e2) return say(e2);
+    if (hrefExists(h, it)) return say("That file is already linked to another topic.");
+    it.name = t.trim(); it.href = h.trim();
+    const dest = lib.find(x => x.name === $("#fc").value);
+    if (dest && dest !== c){ c.items.splice(c.items.indexOf(it), 1); dest.items.push(it); }
+    persist(); closeModal();
+  };
+  $("#del").onclick = () => {
+    if ($("#del").dataset.sure !== "1"){ $("#del").dataset.sure = "1"; $("#del").textContent = "Yes, delete"; return say("Tap again to confirm."); }
+    c.items.splice(c.items.indexOf(it), 1); persist(); closeModal();
+  };
+}
+
+/* ---------- reset, copy, download ---------- */
+$("#bReset").addEventListener("click", () => {
+  openModal(`<h3 id="mt">Reset</h3><p>Discard the edits saved in this browser and go back to the list in the published file?</p>
+    <div class="actions"><button class="btn" data-x="close">Cancel</button><button class="btn danger" id="yes">Reset</button></div>`);
+  $("#yes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} lib = clone(DEFAULT_LIBRARY); render(); closeModal(); };
+});
+function dataBlock(){
+  sortAll();
+  return "const DATA_VERSION = " + (DATA_VERSION + 1) + ";\nconst DEFAULT_LIBRARY = [\n" +
+    lib.map(c => "  " + JSON.stringify(c)).join(",\n") + "\n];";
+}
+$("#bCopy").addEventListener("click", () => {
+  const txt = dataBlock();
+  const show = () => openModal(`<h3 id="mt">Your list</h3><p class="note">Copy this and paste it between the DATA lines in main.html.</p><textarea id="ta" readonly>${esc(txt)}</textarea><div class="actions"><button class="btn primary" data-x="close">Close</button></div>`);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast("Copied. Paste it between the DATA lines in main.html."), show); else show();
+});
+$("#bSave").addEventListener("click", async () => {
+  const A = "/*DATA" + "-START*/", Z = "/*DATA" + "-END*/";
+  try {
+    const res = await fetch(location.href.split("#")[0].split("?")[0], {cache: "no-store"});
+    if (!res.ok) throw new Error("fetch");
+    const src = await res.text();
+    const a = src.indexOf(A), z = src.indexOf(Z);
+    if (a < 0 || z < 0) throw new Error("markers");
+    const out = src.slice(0, a + A.length) + "\n" + dataBlock() + "\n" + src.slice(z);
+    const url = URL.createObjectURL(new Blob([out], {type: "text/html"}));
+    const link = document.createElement("a"); link.href = url; link.download = "main.html"; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast("Downloaded main.html. Upload it to your scrolls folder on GitHub (replace the old one) to publish your changes.");
+  } catch (e) {
+    toast("Could not build the file here (this happens when the page is opened from a local file). Use Copy data instead.");
+  }
+});
+
+render();
+</script>
+</body>
+</html>

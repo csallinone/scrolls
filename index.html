@@ -41,9 +41,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--bg)}
 .btn.danger{color:var(--err);border-color:var(--err)}
 
-main{padding:8px 0 70px}
-.cat{margin-top:26px}
-.cat h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+main{padding:0 0 70px}
+.cat{margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.cat h2{display:flex;align-items:center;gap:2px;margin:0;font-size:1rem;font-weight:700}
+.ct{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--brand);font:inherit;font-weight:700;text-align:left;padding:11px 14px;cursor:pointer;border-radius:8px;min-width:0}
+.ct::before{content:"\25B8";color:var(--muted);flex:none;transition:transform .15s}
+.cat.open .ct::before{transform:rotate(90deg)}
+.ct:hover{background:var(--soft)}
+.cn{flex:1;min-width:0}
+.cc{flex:none;font-weight:400;font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px}
+.cat.open h2{border-bottom:1px solid var(--line)}
+.items{padding:4px 6px 6px}
+.xa{display:flex;justify-content:flex-end;gap:6px;margin:18px 0 0}
+.xa[hidden]{display:none}
+.xa button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:6px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}
+.xa button:hover{color:var(--ink);background:var(--soft)}
 .row{display:flex;align-items:center;gap:4px}
 .row a{flex:1;display:flex;align-items:center;text-decoration:none;color:var(--link);padding:9px 10px;border-radius:10px;min-width:0}
 .row a span.t{overflow-wrap:anywhere;font-size:1rem;line-height:1.45}
@@ -96,6 +108,7 @@ main{padding:8px 0 70px}
       <button class="btn primary" id="bDone" type="button">Done</button>
     </div>
   </div>
+  <div class="xa" id="xa"><button type="button" data-x="1">Expand all</button><button type="button" data-x="0">Collapse all</button></div>
   <main id="list" aria-live="polite"></main>
   <p class="empty" id="empty">No matching topics.</p>
 </div>
@@ -260,18 +273,27 @@ function render(){
   lib.forEach((c, ci) => {
     const items = c.items.map((it, ii) => ({it, ii})).filter(({it}) => !term || norm(it.name + " " + c.name).includes(term));
     if (!items.length && (term || !editing)) return;
-    html += `<section class="cat"><h2>${editing ? `<button class="dots" data-act="cat" data-c="${ci}" aria-label="Edit category ${esc(c.name)}">⋮</button>` : ""}${esc(c.name)}</h2>`;
+    const open = editing || !!term || isOpen(c);
+    html += `<section class="cat${open ? " open" : ""}"><h2>${editing ? `<button class="dots" data-act="cat" data-c="${ci}" aria-label="Edit category ${esc(c.name)}">⋮</button>` : ""}<button type="button" class="ct" data-cat="${esc(c.name)}" aria-expanded="${open}"><span class="cn">${esc(c.name)}</span><span class="cc">${items.length}</span></button></h2><div class="items"${open ? "" : " hidden"}>`;
     items.forEach(({it, ii}) => {
       shown++;
       html += `<div class="row">${editing ? `<button class="dots" data-act="topic" data-c="${ci}" data-i="${ii}" aria-label="Edit ${esc(it.name)}">⋮</button>` : ""}
         <a href="${esc(it.href)}"><span class="t">${esc(it.name)}</span></a></div>`;
     });
-    html += `</section>`;
+    html += `</div></section>`;
   });
   $("#list").innerHTML = html;
+  $("#xa").hidden = editing || !!term;
   $("#empty").classList.toggle("on", !shown && !!term);
 }
+/* open / closed categories: all collapsed at first, except pinned ones (Start Here) */
+let openCats = null;
+const isOpen = c => openCats ? openCats.has(norm(c.name)) : !!c.pin;
+function setOpen(c, o){ if (!openCats) openCats = new Set(lib.filter(x => x.pin).map(x => norm(x.name))); o ? openCats.add(norm(c.name)) : openCats.delete(norm(c.name)); }
+$("#xa").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lib.forEach(c => setOpen(c, b.dataset.x === "1")); render(); });
 $("#list").addEventListener("click", e => {
+  const t = e.target.closest(".ct");
+  if (t && !editing && !norm($("#q").value)){ const c = lib.find(x => norm(x.name) === norm(t.dataset.cat)); setOpen(c, !isOpen(c)); render(); const nt = [...document.querySelectorAll(".ct")].find(x => x.dataset.cat === t.dataset.cat); if (nt) nt.focus(); return; }
   const b = e.target.closest(".dots"); if (!b) return;
   const c = lib[+b.dataset.c];
   if (b.dataset.act === "cat") formCategory(c); else formTopic(c, c.items[+b.dataset.i]);

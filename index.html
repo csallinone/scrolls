@@ -9,13 +9,15 @@
 <!-- csallinone theme: start (same block in every page's <head>) -->
 <script>(function(){var t;try{t=localStorage.getItem("csallinone-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#202124;--muted:#5f6368;--line:#dadce0;--link:#1a0dab;--brand:#1a73e8;--soft:#f1f3f4;--pill:#e8f0fe;--pill-ink:#1967d2;--err:#c5221f;--ok:#188038;--warn:#b06000;--code:#f6f8fa;--shadow:0 1px 6px rgba(32,33,36,.28)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#202124;--ink:#e8eaed;--muted:#9aa0a6;--line:#3c4043;--link:#8ab4f8;--brand:#8ab4f8;--soft:#303134;--pill:#2b3a55;--pill-ink:#aecbfa;--err:#f28b82;--ok:#81c995;--warn:#fdd663;--code:#2a2b2e;--shadow:0 1px 6px rgba(0,0,0,.6)}
+@font-face{font-family:"Source Code Pro";src:url("/scrolls/assets/fonts/SourceCodePro-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Code Pro";src:url("/scrolls/assets/fonts/SourceCodePro-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:light;--font:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace;--bg:#fff;--ink:#111;--muted:#555;--line:#ddd;--link:#000;--brand:#000;--soft:#f3f3f3;--pill:#e9e9e9;--pill-ink:#000;--err:#b3261e;--ok:#1e6b34;--warn:#7a5a00;--code:#f3f3f3;--shadow:0 1px 6px rgba(0,0,0,.18)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#e6e6e6;--muted:#a3a3a3;--line:#333;--link:#fff;--brand:#fff;--soft:#1d1d1d;--pill:#262626;--pill-ink:#fff;--err:#f28b82;--ok:#81c995;--warn:#fdd663;--code:#1d1d1d;--shadow:0 1px 6px rgba(0,0,0,.6)}
 </style>
 <!-- csallinone theme: end -->
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 .hero{text-align:center;padding:7vh 0 22px}
 .logo{display:block;width:clamp(150px,38vw,200px);height:auto;margin:0 auto 22px}
@@ -44,7 +46,7 @@ main{padding:8px 0 70px}
 .cat h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .row{display:flex;align-items:center;gap:4px}
 .row a{flex:1;display:flex;align-items:center;text-decoration:none;color:var(--link);padding:9px 10px;border-radius:10px;min-width:0}
-.row a span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.05rem}
+.row a span.t{overflow-wrap:anywhere;font-size:1rem;line-height:1.45}
 .row a:hover{background:var(--soft)}
 .row a:hover span.t{text-decoration:underline}
 .dots{flex:none;border:0;background:transparent;color:var(--muted);cursor:pointer;width:32px;height:32px;border-radius:50%;font-size:1.25rem;line-height:1}
@@ -58,7 +60,7 @@ main{padding:8px 0 70px}
 .modal h3{margin:0 0 12px;font-size:1.1rem}
 .modal label{display:block;font-size:.82rem;color:var(--muted);margin:12px 0 4px}
 .modal input,.modal select,.modal textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:9px 10px}
-.modal textarea{min-height:150px;font:.8rem/1.4 ui-monospace,Menlo,Consolas,monospace}
+.modal textarea{min-height:150px;font:.8rem/1.4 var(--font)}
 .inline{display:flex;gap:8px}
 .inline input{flex:1}
 .msg{min-height:1.3em;margin-top:10px;font-size:.88rem;color:var(--err)}
@@ -135,24 +137,24 @@ var CSA = {home:"index.html", side:"right", icon:false, inline:false, theme:true
   var D = "html[data-theme=dark] ";
   var css = document.createElement("style");
   css.textContent =
-    ".csa-icon,.csa-foot,.csa-pad,.csa-up{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.4;box-sizing:border-box}" +
+    ".csa-icon,.csa-foot,.csa-pad,.csa-up{font-family:'Source Code Pro',ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;box-sizing:border-box}" +
     ".csa-icon{position:absolute;top:10px;" + CSA.side + ":12px;z-index:2147482000;display:block;width:38px;height:38px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.3)}" +
-    ".csa-icon:hover{box-shadow:0 0 0 3px #3ddc84}.csa-icon:focus-visible{outline:3px solid #1a73e8;outline-offset:3px}.csa-icon svg{display:block}" +
-    ".csa-foot{text-align:center;color:#5f6368;padding:26px 14px 34px;margin-top:30px;border-top:1px solid #dadce0;font-size:12.5px;background:#fff}" +
+    ".csa-icon:hover{box-shadow:0 0 0 3px #3ddc84}.csa-icon:focus-visible{outline:3px solid #000;outline-offset:3px}.csa-icon svg{display:block}" +
+    ".csa-foot{text-align:center;color:#555;padding:26px 14px 34px;margin-top:30px;border-top:1px solid #ddd;font-size:12.5px;background:#fff}" +
     ".csa-foot small{display:block;margin-top:4px;opacity:.85}" +
     ".csa-social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px}" +
-    ".csa-social a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid #dadce0;border-radius:999px;color:#3c4043;text-decoration:none;font-size:13.5px}" +
-    ".csa-social a:hover{color:#1a73e8;border-color:#1a73e8;background:#e8f0fe}.csa-social a:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}" +
-    D + ".csa-social a{color:#e8eaed;border-color:#5f6368}" + D + ".csa-social a:hover{color:#aecbfa;border-color:#8ab4f8;background:#2b3a55}" +
+    ".csa-social a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid #ddd;border-radius:999px;color:#111;text-decoration:none;font-size:13px}" +
+    ".csa-social a:hover{color:#000;border-color:#000;background:#f3f3f3}.csa-social a:focus-visible{outline:2px solid #000;outline-offset:2px}" +
+    D + ".csa-social a{color:#e6e6e6;border-color:#444}" + D + ".csa-social a:hover{color:#fff;border-color:#fff;background:#262626}" +
     ".csa-pad{position:fixed;right:12px;bottom:14px;display:flex;flex-direction:column;gap:6px;z-index:2147483000}" +
-    ".csa-pad button{width:34px;height:34px;border-radius:50%;border:1px solid #cfd3d8;background:rgba(255,255,255,.94);color:#3c4043;font-size:16px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25);padding:0}" +
-    ".csa-pad button:hover{background:#e8f0fe;color:#1a73e8}.csa-pad button:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}" +
+    ".csa-pad button{width:34px;height:34px;border-radius:50%;border:1px solid #ccc;background:rgba(255,255,255,.94);color:#333;font-size:16px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2);padding:0}" +
+    ".csa-pad button:hover{background:#f3f3f3;color:#000}.csa-pad button:focus-visible{outline:2px solid #000;outline-offset:2px}" +
     ".csa-pad .csa-top{display:none}.csa-pad.csa-scrolled .csa-top{display:block}" +
-    ".csa-up{text-align:right;margin:6px 0 0}.csa-up a{display:inline-block;text-decoration:none;color:#1a73e8;border:1px solid #dadce0;border-radius:999px;padding:0 9px;font-size:13px;background:#fff}" +
-    ".csa-up a:hover{background:#e8f0fe}" +
-    D + ".csa-foot{background:#202124;color:#9aa0a6;border-color:#3c4043}" +
-    D + ".csa-pad button{background:rgba(48,49,52,.95);color:#e8eaed;border-color:#5f6368}" + D + ".csa-pad button:hover{background:#2b3a55;color:#aecbfa}" +
-    D + ".csa-up a{background:#202124;border-color:#3c4043;color:#8ab4f8}" +
+    ".csa-up{text-align:right;margin:6px 0 0}.csa-up a{display:inline-block;text-decoration:none;color:#000;border:1px solid #ddd;border-radius:999px;padding:0 9px;font-size:13px;background:#fff}" +
+    ".csa-up a:hover{background:#f3f3f3}" +
+    D + ".csa-foot{background:#121212;color:#a3a3a3;border-color:#333}" +
+    D + ".csa-pad button{background:rgba(29,29,29,.95);color:#e6e6e6;border-color:#444}" + D + ".csa-pad button:hover{background:#262626;color:#fff}" +
+    D + ".csa-up a{background:#121212;border-color:#333;color:#fff}" +
     "@media (max-width:640px){.csa-foot{padding-bottom:190px}}" +
     "@media print{.csa-pad,.csa-up,.csa-icon{display:none!important}}";
   document.head.appendChild(css);

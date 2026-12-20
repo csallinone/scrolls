@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>csallinone</title>
 <meta name="description" content="csallinone — Computer Science all-in-one. Keep It Simple and Straight.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d1117'/%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%233ddc84' stroke-width='4'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='Verdana,Arial,sans-serif' font-weight='800' font-size='36' fill='%233ddc84'%3ECS%3C/text%3E%3C/svg%3E">
 <!-- csallinone theme: start (same block in every page's <head>) -->
 <script>(function(){var t;try{t=localStorage.getItem("csallinone-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <style>
@@ -123,7 +124,7 @@ var CSA = {home:"index.html", side:"right", icon:false, inline:false, theme:true
   window.addEventListener("storage", function (e) { if (e.key === TK && e.newValue) setTheme(e.newValue); });
 
   var icon = function (size) {
-    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100" aria-hidden="true">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 100 100" aria-hidden="true">' +
       '<rect width="100" height="100" rx="22" fill="#0d1117"/><circle cx="50" cy="50" r="38" fill="none" stroke="#3ddc84" stroke-width="4"/>' +
       '<text x="50" y="63" text-anchor="middle" font-family="DejaVu Sans,Verdana,Arial,sans-serif" font-weight="800" font-size="36" fill="#3ddc84">CS</text></svg>';
   };
